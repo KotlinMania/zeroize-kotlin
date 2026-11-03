@@ -6,7 +6,7 @@
     "lang": "rust"
   },
   "target": {
-    "path": "src/commonMain/kotlin/io/github/kotlinmania/zeroize",
+    "path": "src/common/commonMain/kotlin/io/github/kotlinmania/zeroize",
     "lang": "kotlin"
   },
   "checks": {
