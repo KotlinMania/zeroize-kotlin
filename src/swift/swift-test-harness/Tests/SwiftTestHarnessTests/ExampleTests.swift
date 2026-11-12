@@ -1,21 +1,16 @@
-#if canImport(Testing)
 import Testing
-import Template
+import Zeroize
 
-@Suite("Template Swift Export Tests")
-struct TemplateExportTests {
-    @Test("Template swift module imported cleanly")
-    func testSwiftModuleLoads() throws {
-        #expect(Bool(true), "Template swift module imported cleanly")
+@Suite("Zeroize Nullable Callback Tests")
+struct ZeroizeNullableCallbackTests {
+    @Test("Volatile write preserves a nil callback result and calls once")
+    func volatileWritePreservesNil() {
+        var calls = 0
+        let result = volatileWrite {
+            calls += 1
+            return nil
+        }
+        #expect(calls == 1)
+        #expect(result == nil)
     }
 }
-#elseif canImport(XCTest)
-import XCTest
-import Template
-
-final class TemplateExportTests: XCTestCase {
-    func testSwiftModuleLoads() throws {
-        XCTAssertTrue(true, "Template swift module imported cleanly")
-    }
-}
-#endif
