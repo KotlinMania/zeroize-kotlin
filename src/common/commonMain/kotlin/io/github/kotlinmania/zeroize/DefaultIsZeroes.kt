@@ -1,35 +1,54 @@
-@file:OptIn(kotlin.experimental.ExperimentalObjCRefinement::class)
-
 package io.github.kotlinmania.zeroize
 
-import kotlin.native.HiddenFromObjC
+import io.github.kotlinmania.rustlang.core.marker.Copy
+import io.github.kotlinmania.rustlang.core.mem.RustMutableReference
+import io.github.kotlinmania.rustlang.core.mem.TypeLayout
+import io.github.kotlinmania.rustlang.core.ptr.MutPtr
 
 /**
- * Marker interface for types whose default value is the desired zeroization
- * result.
- *
- * Implementors must expose a zero value via the [defaultZero] property; the
- * generic [Zeroize] extension for [DefaultIsZeroes] overwrites the receiver's
- * mutable storage with that value.
+ * Marker interface for copyable types whose default value is the desired
+ * zeroization result.
  */
-@HiddenFromObjC
-interface DefaultIsZeroes<T : DefaultIsZeroes<T>> {
-    /** The value used to overwrite this type when zeroizing. */
-    val defaultZero: T
+public interface DefaultIsZeroes : Copy
+
+/**
+ * Zeroize a mutable reference to a [DefaultIsZeroes] value by overwriting it
+ * with [defaultValue] via a volatile write followed by a compiler fence.
+ */
+public fun <Z : DefaultIsZeroes> RustMutableReference<Z>.zeroize(defaultValue: Z) {
+    volatileWrite(this, defaultValue)
+    atomicFence()
 }
 
 /**
- * Zeroize an array whose element type implements [DefaultIsZeroes] by
- * overwriting every element with the default zero value, then issuing a
- * memory fence.
- *
- * This mirrors the upstream slice impl for DefaultIsZeroes which fills the
- * slice with the default value via a volatile memset.
+ * Zeroize a [DefaultIsZeroes] destination pointer [dst] by writing
+ * [defaultValue] via [volatileWrite] followed by a compiler fence.
  */
-@HiddenFromObjC
-fun <T : DefaultIsZeroes<T>> Array<T>.zeroizeDefaultIsZeroes() {
+public fun <Z : DefaultIsZeroes> zeroizeWithDefault(
+    dst: MutPtr,
+    defaultValue: Z,
+    typeLayoutZ: TypeLayout<Z>,
+) {
+    volatileWrite(dst, defaultValue, typeLayoutZ)
+    atomicFence()
+}
+
+/**
+ * Zeroize an array of [DefaultIsZeroes] elements by overwriting every slot with
+ * [defaultValue] followed by a compiler fence.
+ */
+public fun <Z : DefaultIsZeroes> Array<Z>.zeroizeDefaultIsZeroes(defaultValue: Z) {
+    fill(defaultValue)
+    atomicFence()
+}
+
+/**
+ * Zeroize a mutable list of [DefaultIsZeroes] elements in place by overwriting
+ * every slot with [defaultValue] followed by a compiler fence.
+ */
+public fun <Z : DefaultIsZeroes> MutableList<Z>.zeroizeDefaultIsZeroes(defaultValue: Z) {
     for (i in indices) {
-        this[i] = this[i].defaultZero
+        this[i] = defaultValue
     }
     atomicFence()
 }

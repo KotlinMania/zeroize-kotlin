@@ -1,6 +1,11 @@
 package io.github.kotlinmania.zeroize
 
-// The upstream crate provides a no-op Zeroize impl for PhantomData<Z>
-// and a ZeroizeOnDrop impl, since PhantomData is zero-sized.
-// Kotlin does not have phantom type markers — generics are reified at
-// runtime. This semantic is not portable to Kotlin common code.
+import io.github.kotlinmania.rustlang.core.marker.PhantomData
+
+/**
+ * [PhantomData] is always zero-sized, so zeroizing it is a no-op followed by a
+ * compiler fence.
+ */
+public fun <Z> PhantomData<Z>.zeroize() {
+    atomicFence()
+}

@@ -1,17 +1,35 @@
 package io.github.kotlinmania.zeroize
 
+import kotlin.jvm.JvmName
+
 /**
- * Internal support interface for zeroize-on-drop assertions.
+ * Auto-deref support interface for deriving [ZeroizeOnDrop].
  */
-interface AssertZeroizeOnDrop {
-    /** Zeroize or invoke drop handler. */
-    fun zeroizeOrOnDrop()
+public interface AssertZeroizeOnDrop {
+    /** Invoke zeroize or rely on the type's own drop handler. */
+    public fun zeroizeOrOnDrop()
 }
 
 /**
- * Internal support interface for zeroize assertions.
+ * Auto-deref support interface for deriving [ZeroizeOnDrop] from [Zeroize].
  */
-interface AssertZeroize {
-    /** Zeroize or invoke drop handler. */
-    fun zeroizeOrOnDrop()
+public interface AssertZeroize {
+    /** Zeroize this value in place when dropped. */
+    public fun zeroizeOrOnDrop()
+}
+
+/**
+ * No-op `zeroizeOrOnDrop` dispatch for types that already implement [ZeroizeOnDrop].
+ */
+@JvmName("zeroizeOrOnDropAlready")
+public fun <T : ZeroizeOnDrop> T.zeroizeOrOnDrop() {
+    atomicFence()
+}
+
+/**
+ * `zeroizeOrOnDrop` dispatch for types implementing [Zeroize], delegating to [Zeroize.zeroize].
+ */
+@JvmName("zeroizeOrOnDropDelegate")
+public fun <T : Zeroize> T.zeroizeOrOnDrop() {
+    zeroize()
 }

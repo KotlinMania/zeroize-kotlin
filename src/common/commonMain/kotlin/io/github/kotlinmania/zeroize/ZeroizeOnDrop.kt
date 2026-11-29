@@ -1,7 +1,7 @@
 package io.github.kotlinmania.zeroize
 
 /**
- * Marker interface signifying that this type will [Zeroize.zeroize] itself on
- * cleanup.
+ * Marker interface signifying that this type will [Zeroize.zeroize] itself when
+ * dropped or closed.
  */
-interface ZeroizeOnDrop
+public interface ZeroizeOnDrop
