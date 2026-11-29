@@ -34,15 +34,6 @@ public fun <Z : DefaultIsZeroes> zeroizeWithDefault(
 }
 
 /**
- * Zeroize an array of [DefaultIsZeroes] elements by overwriting every slot with
- * [defaultValue] followed by a compiler fence.
- */
-public fun <Z : DefaultIsZeroes> Array<Z>.zeroizeDefaultIsZeroes(defaultValue: Z) {
-    fill(defaultValue)
-    atomicFence()
-}
-
-/**
  * Zeroize a mutable list of [DefaultIsZeroes] elements in place by overwriting
  * every slot with [defaultValue] followed by a compiler fence.
  */

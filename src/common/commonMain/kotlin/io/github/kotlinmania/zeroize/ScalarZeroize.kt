@@ -250,11 +250,6 @@ public fun DoubleArray.zeroize() {
     atomicFence()
 }
 
-/** Zeroize every [Zeroize] element in this array and issue a compiler fence. */
-public fun <Z : Zeroize> Array<Z>.zeroize() {
-    iterator().zeroize()
-}
-
 /** Zeroize every [Zeroize] element visited by this iterator. */
 public fun <Z : Zeroize> Iterator<Z>.zeroize() {
     for (elem in this) {

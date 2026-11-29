@@ -182,9 +182,9 @@ class ZeroizingTest {
 
     @Test
     fun defaultIsZeroesTryZeroizeFlatTypeAndNullable() {
-        val flags = arrayOf(ZeroDefaultFlag(7), ZeroDefaultFlag(9))
+        val flags = mutableListOf(ZeroDefaultFlag(7), ZeroDefaultFlag(9))
         flags.zeroizeDefaultIsZeroes(ZeroDefaultFlag(0))
-        assertEquals(listOf(ZeroDefaultFlag(0), ZeroDefaultFlag(0)), flags.toList())
+        assertEquals(listOf(ZeroDefaultFlag(0), ZeroDefaultFlag(0)), flags)
 
         val shared = RefCountedSecret(refs = 2, bytes = byteArrayOf(5, 6))
         assertFalse(shared.tryZeroize())
