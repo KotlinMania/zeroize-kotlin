@@ -88,9 +88,8 @@ jobs:
           XCODE_XCCONFIG_FILE: ${{ github.workspace }}/verification/strict-swift.xcconfig
         run: ./gradlew embedSwiftExportForXcode --no-configuration-cache
 
-      - name: Run swift test against Kotlin-exported module
-        working-directory: src/swift/swift-test-harness
-        run: swift test -v -Xswiftc -swift-version -Xswiftc 6 -Xswiftc -warnings-as-errors
+      - name: Run Swift Export smoke test against Kotlin-exported module
+        run: ./gradlew swiftExportSmokeTest --no-configuration-cache
 
       - name: Upload Swift Export artifacts
         if: success() || failure()

@@ -112,14 +112,16 @@ workflow uses the current template’s macOS 26 runner for its Xcode SDK.
 ### Targets
 
 - macOS arm64
-- Linux x64
+- Linux x64 / arm64
 - Windows mingw-x64
-- iOS arm64 / simulator-arm64 (Swift export + XCFramework)
+- iOS arm64 / simulator-arm64 (Swift Export + XCFramework)
+- tvOS arm64 / simulator-arm64
+- watchOS device-arm64 / simulator-arm64
 - JS (browser + Node.js)
 - Wasm-JS (browser + Node.js)
 - Wasm-WASI (Node.js)
 - Android (API 24+)
-- Android Native arm32 / arm64 / x86 / x64
+- Android Native arm64 / x64
 - JVM
 
 ### Porting guidelines
